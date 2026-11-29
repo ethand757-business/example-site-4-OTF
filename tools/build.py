@@ -216,7 +216,7 @@ def first_sentence(path):
     return ''
 
 
-LOGO = ('<svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="6" y="6" width="108" height="108" rx="28" fill="var(--logo-diamond)"/><circle cx="60" cy="60" r="38" fill="#F4A63A"/><rect x="37" y="37" width="46" height="46" rx="6" fill="#9ED9CF" stroke="#FFFFFF" stroke-width="5"/><path d="M60 37V83M37 60H83" stroke="#FFFFFF" stroke-width="5"/><path d="M44 52L52 44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>')
+LOGO = ('<svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="6" y="6" width="108" height="108" rx="28" fill="var(--logo-diamond)"/><circle cx="60" cy="60" r="38" fill="#2DD4BF"/><rect x="37" y="37" width="46" height="46" rx="6" fill="#E4DDFB" stroke="#FFFFFF" stroke-width="5"/><path d="M60 37V83M37 60H83" stroke="#FFFFFF" stroke-width="5"/><path d="M44 52L52 44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>')
 STAR = '<path d="M60 44 L62.5 57.5 L76 60 L62.5 62.5 L60 76 L57.5 62.5 L44 60 L57.5 57.5 Z" fill="#FFFFFF"/>'
 WORDMARK = '<span class="logo-text">Sunpane<small>Window Cleaning</small><small class="sub2">&amp; Pressure Washing</small></span>'
 
