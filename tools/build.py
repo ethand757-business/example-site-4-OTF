@@ -216,7 +216,7 @@ def first_sentence(path):
     return ''
 
 
-LOGO = ('<svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="6" y="6" width="108" height="108" rx="28" fill="var(--logo-diamond)"/><circle cx="60" cy="60" r="38" fill="#FFC145"/><rect x="37" y="37" width="46" height="46" rx="6" fill="#6FD0EE" stroke="#FFFFFF" stroke-width="5"/><path d="M60 37V83M37 60H83" stroke="#FFFFFF" stroke-width="5"/><path d="M44 52L52 44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>')
+LOGO = ('<svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="6" y="6" width="108" height="108" rx="28" fill="var(--logo-diamond)"/><circle cx="60" cy="60" r="38" fill="#F4A63A"/><rect x="37" y="37" width="46" height="46" rx="6" fill="#9ED9CF" stroke="#FFFFFF" stroke-width="5"/><path d="M60 37V83M37 60H83" stroke="#FFFFFF" stroke-width="5"/><path d="M44 52L52 44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>')
 STAR = '<path d="M60 44 L62.5 57.5 L76 60 L62.5 62.5 L60 76 L57.5 62.5 L44 60 L57.5 57.5 Z" fill="#FFFFFF"/>'
 WORDMARK = '<span class="logo-text">Sunpane<small>Window Cleaning</small><small class="sub2">&amp; Pressure Washing</small></span>'
 
@@ -244,6 +244,10 @@ def nav_menus(pre):
     about = [('', [('about-us', 'About us'), ('reviews', 'Reviews'), ('coupons', 'Coupons'), (BLOG, 'Tips & articles')])]
     return [('Services', 'services', services, 'wide'), ('Areas', 'service-areas', areas, ''),
             ('Our work', 'projects', None, ''), ('About', 'about-us', about, ''), ('Contact', 'contact-us', None, '')], L
+
+
+DEMO_BANNER = ('<div class="demo-banner" role="note"><strong>Demo site.</strong> '
+               'Sunpane Window Cleaning is a fictional business. Nothing on this site is real.</div>\n')
 
 
 def header(pre):
@@ -374,7 +378,7 @@ def head(path, pre, title, desc, faq):
 {ld_html}
 </head>
 <body>
-{ICONS_SPRITE}{header(pre)}
+{ICONS_SPRITE}{DEMO_BANNER}{header(pre)}
 <main>'''
 
 
@@ -674,7 +678,8 @@ def main():
     FAVICON = re.search(r'<link rel="icon"[^>]*>', idx).group(0)
     idx = re.sub(r'<header class="top">.*?</header>(\n<script src="assets/nav\.js[^"]*" defer></script>)?(\n<script src="assets/chat\.js[^"]*"[^>]*></script>)?', lambda m: header(''), idx, count=1, flags=re.S)
     idx = re.sub(r'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ic-.*?</defs></svg>\n', '', idx, flags=re.S)
-    idx = idx.replace('<body>\n', '<body>\n' + ICONS_SPRITE, 1)
+    idx = re.sub(r'<div class="demo-banner".*?</div>\n', '', idx, flags=re.S)
+    idx = idx.replace('<body>\n', '<body>\n' + ICONS_SPRITE + DEMO_BANNER, 1)
     idx = re.sub(r'href="assets/site\.css(\?v=\w+)?"', f'href="assets/site.css?v={CSS_V}"', idx)
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(idx)
     for path in DATA:
