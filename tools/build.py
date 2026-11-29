@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the service and service-area pages from tools/content.json.
 
-The text comes from Clearview Window Cleaning's existing pages on example.com.
+The text comes from Sunpane Window Cleaning's existing pages on example.com.
 Each page is written to the same path it has on that site (for example
 services/residential-window-washing/index.html), so the web addresses stay the same.
 
@@ -73,10 +73,10 @@ def article_title(path):
     return html.unescape(DATA[path]['title'].split(' | ')[0]).strip()
 
 REVIEWS = {
-    'kevin': ("We've been using Clearview for window cleaning and power washing our house for a couple of years. Alex has always been on time and done an excellent job. He does quality work and a fair price.", 'Chris D.'),
+    'kevin': ("We've been using Sunpane for window cleaning and power washing our house for a couple of years. Alex has always been on time and done an excellent job. He does quality work and a fair price.", 'Chris D.'),
     'kara': ("I hired these guys to clean the windows, siding, decking and trim on my house. Alex always showed up on time… He takes pride in his work and made sure we were 100% happy with the job.", 'Dana R.'),
     'lauren': ("He cleans the windows of the business I work at inside and out (approximately 50 very large) and does a fantastic job every time. They always come out pristine and brand new looking.", 'Jordan P.'),
-    'johnny': ("Clearview Window Cleaning does great work. I've interacted with Alex multiple times and he and Sam were 100% on point. I vouch for them wholeheartedly.", 'Mike T.'),
+    'johnny': ("Sunpane Window Cleaning does great work. I've interacted with Alex multiple times and he and Sam were 100% on point. I vouch for them wholeheartedly.", 'Mike T.'),
     'lori': ("His attention to detail doesn't go unnoticed. I always know I can count on him to get the job done correctly and done in a timely manner.", 'Pat W., property manager'),
 }
 
@@ -216,9 +216,9 @@ def first_sentence(path):
     return ''
 
 
-LOGO = ('<svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="22" fill="var(--logo-diamond)"/><rect x="28" y="28" width="28" height="28" rx="4" fill="#BDEBFA"/><rect x="64" y="28" width="28" height="28" rx="4" fill="#6FD0EE"/><rect x="28" y="64" width="28" height="28" rx="4" fill="#6FD0EE"/><rect x="64" y="64" width="28" height="28" rx="4" fill="#1E9BD7"/></svg>')
+LOGO = ('<svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="6" y="6" width="108" height="108" rx="28" fill="var(--logo-diamond)"/><circle cx="60" cy="60" r="38" fill="#FFC145"/><rect x="37" y="37" width="46" height="46" rx="6" fill="#6FD0EE" stroke="#FFFFFF" stroke-width="5"/><path d="M60 37V83M37 60H83" stroke="#FFFFFF" stroke-width="5"/><path d="M44 52L52 44" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg>')
 STAR = '<path d="M60 44 L62.5 57.5 L76 60 L62.5 62.5 L60 76 L57.5 62.5 L44 60 L57.5 57.5 Z" fill="#FFFFFF"/>'
-WORDMARK = '<span class="logo-text">Clearview<small>Window Cleaning</small><small class="sub2">&amp; Pressure Washing</small></span>'
+WORDMARK = '<span class="logo-text">Sunpane<small>Window Cleaning</small><small class="sub2">&amp; Pressure Washing</small></span>'
 
 
 def nav_menus(pre):
@@ -267,7 +267,7 @@ def header(pre):
         phone.append(f'<div class="mnav-group"><button class="mnav-sum" type="button" aria-expanded="false" aria-controls="m{mid}">{label}<span class="mnav-pm" aria-hidden="true"></span></button><div class="mnav-sub" id="m{mid}"><ul>{links}</ul></div></div>')
     return f'''<header class="top">
   <div class="wrap">
-    <a class="logo" href="{pre}" aria-label="Clearview Window Cleaning and Pressure Washing, home">
+    <a class="logo" href="{pre}" aria-label="Sunpane Window Cleaning and Pressure Washing, home">
       {LOGO.format(d="var(--logo-diamond)", star=STAR)}
       {WORDMARK}
     </a>
@@ -330,7 +330,7 @@ def footer(pre):
       <div><h4>Areas</h4><ul>{areas}<li><a href="{pre}service-areas/">All areas</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="{pre}about-us/">About us</a></li><li><a href="{pre}projects/">Our work</a></li><li><a href="{pre}reviews/">Reviews</a></li><li><a href="{pre}coupons/">Coupons</a></li><li><a href="{pre}{BLOG}/">Tips &amp; articles</a></li><li><a href="{pre}contact-us/">Contact</a></li></ul></div>
     </div>
-    <p class="legal">© 2026 Clearview Window Cleaning &amp; Pressure Washing · Your City, ST · Licensed &amp; insured · <a href="{pre}privacy/">Privacy</a> · <a href="{pre}terms/">Terms</a> · <a href="{pre}sitemap/">Sitemap</a></p>
+    <p class="legal">© 2026 Sunpane Window Cleaning &amp; Pressure Washing · Your City, ST · Licensed &amp; insured · <a href="{pre}privacy/">Privacy</a> · <a href="{pre}terms/">Terms</a> · <a href="{pre}sitemap/">Sitemap</a></p>
   </div>
 </footer>'''
 
@@ -345,7 +345,7 @@ CSS_V = hashlib.md5(open(os.path.join(ROOT, 'assets', 'site.css'), 'rb').read())
 def head(path, pre, title, desc, faq):
     biz = {
         '@context': 'https://schema.org', '@type': 'LocalBusiness',
-        'name': 'Clearview Window Cleaning', 'telephone': '+1-555-555-0123', 'url': DOMAIN + '/',
+        'name': 'Sunpane Window Cleaning', 'telephone': '+1-555-555-0123', 'url': DOMAIN + '/',
         'address': {'@type': 'PostalAddress', 'addressLocality': 'Your City', 'addressRegion': 'ST', 'addressCountry': 'US'},
         'areaServed': [n for _, n, _ in AREAS],
         'aggregateRating': None,
@@ -561,16 +561,16 @@ GENERAL = {
     'sitemap': ('Sitemap', 'Sitemap'),
 }
 REVIEW_CARDS = [
-    ("Mike T.", "Clearview Window Cleaning does great work. I've interacted with Alex multiple times and he and Sam were 100% on point. I vouch for them wholeheartedly.", "Interior &amp; exterior window cleaning"),
-    ("Erin K.", "Clearview Window Cleaning did an amazing job on our home! Super friendly and professional!", "Interior &amp; exterior window cleaning"),
-    ("Chris D.", "We've been using Clearview for window cleaning and power washing our house for a couple of years. Alex has always been on time and done an excellent job. We would highly recommend him. He does quality work and a fair price.", "Window cleaning &amp; power washing"),
+    ("Mike T.", "Sunpane Window Cleaning does great work. I've interacted with Alex multiple times and he and Sam were 100% on point. I vouch for them wholeheartedly.", "Interior &amp; exterior window cleaning"),
+    ("Erin K.", "Sunpane Window Cleaning did an amazing job on our home! Super friendly and professional!", "Interior &amp; exterior window cleaning"),
+    ("Chris D.", "We've been using Sunpane for window cleaning and power washing our house for a couple of years. Alex has always been on time and done an excellent job. We would highly recommend him. He does quality work and a fair price.", "Window cleaning &amp; power washing"),
     ("Dana R.", "I hired these guys to clean the windows, siding, decking and trim on my house. Alex always showed up on time and was efficient at getting me a quote and getting the work done. He takes pride in his work and made sure we were 100% happy with the job. I wouldn't hesitate to call them again.", "Windows, siding, deck &amp; trim"),
     ("Pat W.", "His attention to detail doesn't go unnoticed. I always know I can count on him to get the job done correctly and done in a timely manner. He's punctual, orderly, thorough and always checks his work after he has completed it… Thanks Alex, you make my job as property manager so much easier!", "Property manager · rooftop, skylight &amp; window cleaning"),
     ("Jordan P.", "Alex is one of the hardest workers that I know of today. He cleans the windows of the business I work at inside and out (approximately 50 very large) and does a fantastic job every time. They always come out pristine and brand new looking.", "Commercial window cleaning"),
     ("Morgan B.", "Alex is the most professional, gracious, responsible, on time person I have dealt with! In my business I am dealing with a lot of contractors, but Alex is the one who deserves the five stars!!!", "Business owner"),
     ("Riley C.", "Alex cleans the windows at our store and does an excellent job every time! He definitely goes above and beyond and is professional and friendly too!", "Commercial window cleaning"),
     ("Taylor H.", "The best I have used. Also cleaned gutters. Price is fair. Will be using again. Highly recommend.", "Windows &amp; gutters"),
-    ("Casey L.", "Alex Morgan at Clearview Window Cleaning has done a fabulous job for me. He is on time, efficient and goes the extra mile to make sure your windows and skylights shine.", "Windows &amp; skylights"),
+    ("Casey L.", "Alex Morgan at Sunpane Window Cleaning has done a fabulous job for me. He is on time, efficient and goes the extra mile to make sure your windows and skylights shine.", "Windows &amp; skylights"),
     ("Nate S.", "Reasonably priced. Power washed my two story house quickly and quality. Super friendly.", "Pressure washing"),
 ]
 # Strongest results first, alternating window and pressure-washing jobs.
@@ -595,9 +595,9 @@ def extra_projects(pre):
     items = []
     for f in PROJECTS:
         kind = 'Pressure washing' if f.lower().startswith('power') else 'Window cleaning'
-        items.append(f'<figure class="proj"><a href="{pre}images/projects/{f}" target="_blank" rel="noopener"><img src="{pre}images/projects/{f}" width="600" height="350" alt="Before and after: {kind.lower()} by Clearview Window Cleaning" loading="lazy"></a><figcaption>{kind}</figcaption></figure>')
+        items.append(f'<figure class="proj"><a href="{pre}images/projects/{f}" target="_blank" rel="noopener"><img src="{pre}images/projects/{f}" width="600" height="350" alt="Before and after: {kind.lower()} by Sunpane Window Cleaning" loading="lazy"></a><figcaption>{kind}</figcaption></figure>')
     return f'''<section class="band-white curve-top" style="padding-block:56px 80px"><div class="wrap">
-  <p class="lede" style="margin-bottom:24px">Real before-and-after photos from Clearview Window Cleaning jobs. Tap a photo to see it larger.</p>
+  <p class="lede" style="margin-bottom:24px">Real before-and-after photos from Sunpane Window Cleaning jobs. Tap a photo to see it larger.</p>
   <div class="projects">{"".join(items)}</div>
 </div></section>'''
 
@@ -657,7 +657,7 @@ def write_404():
     <div class="ctas"><a class="btn btn-primary" href="{pre}">Go to the homepage</a><a class="btn btn-line" href="{pre}#estimate">Get my estimate</a><a class="btn btn-line" href="{pre}services/">Services</a><a class="btn btn-line" href="{pre}contact-us/">Contact</a></div>
   </div>
 </section>'''
-    page = head('404', pre, 'Page not found | Clearview Window Cleaning', 'This page could not be found.', []) + body + '</main>\n' + footer(pre) + '\n</body>\n</html>\n'
+    page = head('404', pre, 'Page not found | Sunpane Window Cleaning', 'This page could not be found.', []) + body + '</main>\n' + footer(pre) + '\n</body>\n</html>\n'
     page = page.replace(f'<link rel="canonical" href="{DOMAIN}/404">\n', '<meta name="robots" content="noindex">\n')
     open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(page)
 

@@ -9,13 +9,13 @@
 
   // Each topic: words that trigger it, the answer, and optional links.
   var TOPICS = [
-    { k: ['hi', 'hello', 'hey', 'good morning', 'good afternoon'], a: 'Hi! Ask me anything about Clearview Window Cleaning, or tap a topic below.' },
+    { k: ['hi', 'hello', 'hey', 'good morning', 'good afternoon'], a: 'Hi! Ask me anything about Sunpane Window Cleaning, or tap a topic below.' },
     { k: ['thank', 'thanks', 'appreciate'], a: "You're welcome! If you think of anything else, I'm here. Alex is just a text away too." },
     { k: ['service', 'offer', 'what do you do', 'do you clean', 'what can you'], a: 'We do window cleaning (residential, commercial and water-fed pole), pressure washing (driveways, concrete, commercial), soft washing (house, roof, gutters, awnings) and holiday lighting.', l: [['All services', 'services/']] },
     { k: ['price', 'cost', 'how much', 'quote', 'estimate', 'charge', 'rate', 'expensive', 'cheap'], a: "Estimates are free. Our online estimator shows a price range in seconds, and Alex confirms your exact price before any work starts.", l: [['Get my estimate', '#estimate'], ['Contact Alex', 'contact-us/']] },
     { k: ['coupon', 'discount', 'deal', 'promo', 'offer code', 'refer', 'referral', 'save'], a: 'First-time customers get $25 off any one service. Refer a friend and you get $30 off your next service. Just mention it when you book.', l: [['Coupon details', 'coupons/']] },
     { k: ['area', 'serve', 'service area', 'where', 'location', 'come to', 'travel', 'near me', 'town', 'city'], a: 'We serve Your City, Town 1, Town 2, Town 3, Town 4, Town 5, Town 6 and Town 7 in Your State, plus Town 8 and the Town 9 in Neighboring State. Type your zip code and I’ll check it.', l: [['Service areas', 'service-areas/']] },
-    { k: ['insur', 'licens', 'bonded', 'liability', 'certif', 'legit', 'coverage'], a: 'Yes. Clearview Window Cleaning is fully licensed and insured, so your home and property are protected while we work.', l: [['About us', 'about-us/']] },
+    { k: ['insur', 'licens', 'bonded', 'liability', 'certif', 'legit', 'coverage'], a: 'Yes. Sunpane Window Cleaning is fully licensed and insured, so your home and property are protected while we work.', l: [['About us', 'about-us/']] },
     { k: ['guarantee', 'not happy', 'unhappy', 'satisf', 'redo', 'missed', 'make it right', 'warranty'], a: 'Satisfaction is guaranteed. If you aren’t thrilled with the work, Alex will do everything he can to make it right. He wants you as a client for life.' },
     { k: ['water-fed', 'water fed', 'pole', 'purified', 'pure water', 'spot', 'streak', 'high window', 'second story', '2nd story', 'third story', '3 story', 'three story', '2 story', 'two story', 'stories', 'story house', 'tall', 'ladder'], a: 'Water-fed pole cleaning uses purified water and extendable poles to clean glass from the ground. The water is filtered, so it dries clear with no spots or streaks, and it reaches second- and third-story windows without ladders.', l: [['Water-fed pole cleaning', 'services/waterfed-pole-window-cleaning/']] },
     { k: ['soft wash', 'softwash', 'damage', 'siding', 'vinyl', 'paint', 'pressure vs', 'difference', 'safe for'], a: 'High pressure can damage siding, so we soft wash siding, roofs and awnings: a cleaning solution does the work and we rinse at low pressure. Concrete and other hard surfaces get full pressure because they can take it.', l: [['Soft washing', 'services/soft-washing/'], ['Pressure vs soft washing', 'window-cleaning-articles/pressure-washing-vs-soft-washing-understanding-the-difference/']] },
@@ -30,7 +30,7 @@
     { k: ['book', 'schedule', 'appointment', 'available', 'availability', 'soon', 'this week', 'tomorrow'], a: 'The fastest way to book is to call or text Alex. You can also use the online estimate and send it to him in one tap.', l: [['Get my estimate', '#estimate']] , alex: true },
     { k: ['photo', 'picture', 'before and after', 'before & after', 'work', 'example', 'portfolio'], a: 'Here are real before-and-after photos from Alex’s jobs.', l: [['Our work', 'projects/']] },
     { k: ['review', 'rating', 'stars', 'google'], a: 'We have countless 5-star reviews on Google. Customers mention Alex being on time, thorough and fairly priced.', l: [['Read reviews', 'reviews/']] },
-    { k: ['who', 'owner', 'alex', 'experience', 'how long', 'years'], a: 'Clearview Window Cleaning is owner-operated by Alex Morgan, with more than 20 years of experience and a focus on high-end residential homes. The business is fully licensed and insured.', l: [['About us', 'about-us/']] },
+    { k: ['who', 'owner', 'alex', 'experience', 'how long', 'years'], a: 'Sunpane Window Cleaning is owner-operated by Alex Morgan, with more than 20 years of experience and a focus on high-end residential homes. The business is fully licensed and insured.', l: [['About us', 'about-us/']] },
     { k: ['phone', 'call', 'number', 'contact', 'text', 'reach'], a: "You can call or text Alex directly at " + PHONE + ". He's happy to answer questions or get you scheduled.", alex: true }
   ];
   var CHIPS = [['What services do you offer?', 'services'], ['Do you serve my area?', 'area'], ['How do I get a price?', 'price'], ['Any coupons?', 'coupon']];
@@ -109,7 +109,7 @@
     box.hidden = !v; fab.setAttribute('aria-expanded', v ? 'true' : 'false');
     document.documentElement.classList.toggle('chat-open', v);
     if (v) {
-      if (!started) { started = true; add('bot', 'Hi! I can answer common questions about Clearview Window Cleaning right away. What can I help with?'); renderChips(); }
+      if (!started) { started = true; add('bot', 'Hi! I can answer common questions about Sunpane Window Cleaning right away. What can I help with?'); renderChips(); }
       setTimeout(function () { input.focus({ preventScroll: true }); }, 50);
     } else { var ask = document.querySelector('.mbar-ask'); (ask && ask.offsetParent ? ask : fab).focus({ preventScroll: true }); }
   }
