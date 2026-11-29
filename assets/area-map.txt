@@ -1,0 +1,1 @@
+<div class="area-map area-map-placeholder" role="img" aria-label="Service area map placeholder" style="display:grid;place-items:center;aspect-ratio:800/820;background:#e6edf2;border-radius:12px;color:#5b6b78;font:600 1rem/1.4 system-ui,sans-serif;text-align:center;padding:24px">Your service-area map goes here</div>
